@@ -1,0 +1,52 @@
+<!-- templates/mark_attendance.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            background: url("static/images/bg1.png") center/cover no-repeat;
+            background-position: center;
+            height:100vh
+        }
+        h1 {
+            font-size: 40px;
+            text-align: center;
+            color: maroon;
+            background-color: azure;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+        button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        button:hover {
+            background-color: #357ABD;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mark Attendance</h1>
+    <form method="POST">
+        <button type="submit">Start Recognition</button><br><br>
+        <a href="/">Back to Home</a>
+    </form>
+    
+</body>
+</html>

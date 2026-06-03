@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Model - AI Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #4a90e2;
+    }
+    .info-box {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #357ABD;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+    }
+    .messages {
+      margin-bottom: 20px;
+    }
+    .msg {
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .msg.success {
+      background-color: #dff0d8;
+      color: #3c763d;
+    }
+    .msg.error {
+      background-color: #f2dede;
+      color: #a94442;
+    }
+   body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: url("static/images/bg1.png") center/cover no-repeat;
+    background-position: center;
+    height:100vh
+    
+  }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Train Face Recognition Model</h1>
+    <p>This page will train the face recognition model using all images stored in the <strong>dataset</strong> folder.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages">
+          {% for category, msg in messages %}
+            <div class="msg {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="info-box">
+      <p>When you click <b>Train Model</b> below, the system will process all captured images and create a trained model saved in the <b>trainer</b> folder.</p>
+    </div>
+
+    <form action="/train" method="post">
+      <button type="submit" class="btn">Train Model</button>
+    </form>
+
+    <br>
+    <a href="/" class="back-link">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

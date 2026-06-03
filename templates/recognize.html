@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recognize Faces - AI Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background: url("static/images/bg1.png") center/cover no-repeat;
+    }
+
+    h1 {
+      font-size: 40px;
+      text-align: center;
+      color: maroon;
+      background-color: azure;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-box {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #357ABD;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .messages {
+      margin-bottom: 20px;
+    }
+
+    .msg {
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .msg.success {
+      background-color: #dff0d8;
+      color: #3c763d;
+    }
+
+    .msg.error {
+      background-color: #f2dede;
+      color: #a94442;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📸 Recognize & Mark Attendance</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages">
+          {% for category, msg in messages %}
+            <div class="msg {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="info-box">
+      <p>When you click <strong>Start Recognition</strong>, the webcam will open and automatically detect and recognize registered faces.</p>
+      <p>Each recognized student’s attendance will be marked in the attendance file for today’s date.</p>
+      <p>Press <b>ESC</b> to close the webcam when done.</p>
+    </div>
+
+    <form action="/recognize" method="post">
+      <button type="submit" class="btn">Start Recognition</button>
+    </form>
+
+    <br>
+    <a href="/" class="back-link">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

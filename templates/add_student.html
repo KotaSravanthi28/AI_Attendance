@@ -1,0 +1,79 @@
+<style>
+
+  body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: url("static/images/bg1.png") center/cover no-repeat;
+    
+  }
+
+  h1{
+    font-size: 40px;
+    text-align: center;
+    color: maroon;
+    background-color: azure;
+  }
+
+  form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: auto;
+  }
+
+  input[type="text"] {
+    width: calc(100% - 20px);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    ;
+  }
+
+  input[type="number"] {
+    width: calc(100% - 20px);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    ;
+  }
+  button {
+    background-color: #4a90e2;
+    color: white;
+    padding: 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #357ABD;
+  }
+</style>
+
+
+
+
+<h1>ADD NEW STUDENT</h1>
+<a href="/add_student"></a>
+<form action="/add_student" method="POST">
+  
+  <b><label for="student_id"></b>Student ID:</label>
+  <input type="number" name="student_id" required><br>
+
+  <b><label for="name"></b>Name:</label>
+  <input type="text" name="name" required><br>
+
+  <b><label for="branch"></b>Branch:</label>
+  <input type="text" name="branch" required><br>
+
+  <b><label for="section"></b>Section:</label>
+  <input type="text" name="section" required><br>
+
+  <b><button type="submit" class="btn"></b>Add Student</button>
+</form>
+
